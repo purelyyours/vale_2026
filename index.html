@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for chittiluuu ❤️</title>
+  <style>
+    /* -------------------- RESET & GLOBAL -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 30% 10%, #1a0b14, #11070e 80%, #0a0308);
+      color: #ffe6f0;
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* soft glowing overlay & floating particles container */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 200, 220, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* main content sits above fixed bg */
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      backdrop-filter: blur(1px);
+    }
+
+    /* -------------------- TYPOGRAPHY & GLOW -------------------- */
+    h1, h2, .cursive {
+      font-family: 'Trebuchet MS', 'Dancing Script', cursive, 'Pacifico', fallback;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px #ff9acb, 0 0 25px #ffb3c6;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 12vw, 4.8rem);
+      color: #ffdbeb;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2.3rem;
+      margin-bottom: 0.75rem;
+      color: #ffd4e4;
+      text-shadow: 0 0 10px #fbaac3, 0 0 20px gold;
+    }
+
+    .soft-text {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #ffd9e8;
+      background: rgba(255, 200, 220, 0.1);
+      backdrop-filter: blur(2px);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+      border: 1px solid rgba(255, 220, 240, 0.3);
+    }
+
+    /* -------------------- HERO SECTION (cinematic) -------------------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 1rem 0.5rem;
+    }
+
+    /* LOVE SYMBOL above the main greeting */
+    .love-symbol-above {
+      font-size: 5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 30px #ff9acb) drop-shadow(0 0 60px #ffb3c6);
+      animation: softGlow 3s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 2.5s ease;
+    }
+
+    .love-symbol-above.show {
+      opacity: 1;
+    }
+
+    @keyframes softGlow {
+      0% { filter: drop-shadow(0 0 20px #ff80a5) drop-shadow(0 0 40px #ff99bb); }
+      50% { filter: drop-shadow(0 0 40px #ffb3d9) drop-shadow(0 0 80px #ffe6f0); }
+      100% { filter: drop-shadow(0 0 20px #ff80a5) drop-shadow(0 0 40px #ff99bb); }
+    }
+
+    .hero-line {
+      opacity: 0;
+      transition: opacity 2s ease;
+      margin: 0.6rem 0;
+    }
+
+    .hero-line.show {
+      opacity: 1;
+    }
+
+    /* ---------- FLOATING HEARTS / SPARKLES ---------- */
+    .float-container {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .float-heart, .sparkle {
+      position: absolute;
+      color: rgba(255, 180, 210, 0.7);
+      font-size: 1.4rem;
+      user-select: none;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 10px #ff99bb);
+      animation: floatUp 12s linear infinite;
+    }
+
+    .sparkle {
+      font-size: 0.9rem;
+      color: #fff9b0;
+      text-shadow: 0 0 8px gold;
+      opacity: 0.5;
+      animation: floatUp 15s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.3; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-20vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* -------------------- MEMORY BLOCKS (personalized, all under "moments we made together") -------------------- */
+    .memory-section {
+      margin: 6rem 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #ffd4e4;
+      text-shadow: 0 0 15px #ff9acb, 0 0 30px gold;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .memory-block {
+      background: rgba(255, 230, 240, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 210, 230, 0.25);
+      border-radius: 42px;
+      padding: 2rem 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2), 0 0 0 1px rgba(255, 200, 230, 0.3) inset;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease, box-shadow 0.4s;
+    }
+
+    .memory-block.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .memory-block:hover {
+      box-shadow: 0 30px 60px #fbaac3, 0 0 30px #ffe6f0;
+      border-color: #ffbecd;
+    }
+
+    .memory-year {
+      font-size: 1.9rem;
+      font-weight: 400;
+      font-family: 'Dancing Script', cursive;
+      color: #ffbfd7;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 0 8px gold;
+    }
+
+    .memory-desc {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #ffeef4;
+      line-height: 1.5;
+    }
+
+    /* -------------------- CONFESSION REVEAL -------------------- */
+    .confession-box {
+      text-align: center;
+      margin: 5rem 0 4rem;
+    }
+
+    .heart-btn {
+      background: rgba(255, 180, 200, 0.2);
+      border: 2px solid #ffb6d1;
+      color: #ffe2f0;
+      font-size: 2.2rem;
+      padding: 1rem 2.8rem;
+      border-radius: 80px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      box-shadow: 0 0 30px #ffb3d9, 0 10px 20px rgba(255, 80, 140, 0.3);
+      transition: all 0.3s;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .heart-btn:hover {
+      background: rgba(255, 150, 200, 0.4);
+      box-shadow: 0 0 60px #ffacc7, 0 0 90px gold;
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(20, 5, 10, 0.7);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.6s, visibility 0s 0.6s;
+      flex-direction: column;
+    }
+
+    .overlay.show {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.6s, visibility 0s 0s;
+    }
+
+    .big-message {
+      background: rgba(255, 225, 240, 0.15);
+      padding: 2.5rem 2rem;
+      border-radius: 80px 20px 80px 20px;
+      border: 2px solid #ffd9e8;
+      text-align: center;
+      box-shadow: 0 0 120px #ff80b0;
+      max-width: 700px;
+      margin: 1rem;
+    }
+
+    .big-message p {
+      font-size: 2.4rem;
+      font-family: 'Dancing Script', cursive;
+      color: #fff0fa;
+      text-shadow: 0 0 20px #ffb3d1;
+      line-height: 1.4;
+    }
+
+    .big-message .small-line {
+      font-size: 2rem;
+      margin-top: 1rem;
+      opacity: 0.8;
+    }
+
+    /* ---------- HUG BUTTON + BURST ---------- */
+    .hug-wrapper {
+      text-align: center;
+      margin: 3rem 0;
+    }
+
+    .hug-btn {
+      background: rgba(255, 200, 215, 0.2);
+      border: 2px solid #ffb3c6;
+      color: #ffd9ea;
+      font-size: 2rem;
+      padding: 1rem 3rem;
+      border-radius: 120px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff9abb;
+      transition: 0.3s;
+      font-weight: 400;
+    }
+
+    .hug-btn:hover {
+      background: #ffb6c1;
+      color: #220b16;
+      box-shadow: 0 0 60px #ff99bb;
+    }
+
+    .shake-animation {
+      animation: gentleShake 0.5s ease;
+    }
+
+    @keyframes gentleShake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-1deg); }
+      40% { transform: translateX(7px) rotate(1deg); }
+      60% { transform: translateX(-4px) rotate(-0.5deg); }
+      80% { transform: translateX(4px) rotate(0.5deg); }
+    }
+
+    .hug-feedback {
+      font-size: 1.9rem;
+      margin-top: 1.8rem;
+      color: #ffd4e4;
+      text-shadow: 0 0 15px pink;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    .hug-feedback.show {
+      opacity: 1;
+    }
+
+    /* -------------------- RESPONSIVE -------------------- */
+    @media (max-width: 550px) {
+      h1 { font-size: 3.2rem; }
+      .big-message p { font-size: 1.8rem; }
+      .memory-desc { font-size: 1.2rem; }
+      .love-symbol-above { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating hearts & sparkles (continuous) -->
+  <div class="float-container" id="floatContainer"></div>
+
+  <!-- main romantic content -->
+  <div class="wrapper">
+    <!-- HERO (first screen) – with love symbol and name "Chittiluuu" -->
+    <section class="hero">
+      <!-- LOVE SYMBOL above the text -->
+      <div class="love-symbol-above" id="loveSymbol">❤️</div>
+      <h1 class="hero-line" id="heroLine1">Happy Valentine's Day Chittiluuu ❤️✨</h1>
+      <p class="hero-line soft-text" id="heroLine2">You are my favorite part of every day. 🌹💫</p>
+    </section>
+
+    <!-- ALL MOMENTS TOGETHER under "moments we made together" (unified) -->
+    <section class="memory-section">
+      <h2 class="section-title">💞 moments we made together 💞</h2>
+
+      <!-- 1. rain moment -->
+      <div class="memory-block" data-scroll>
+        <div class="memory-year">🌧️ A Rainy Day</div>
+        <p class="memory-desc">oka roju varsham padtundi, clg la unnapudu, meru, me friend & nenu. me friend vellipoyindi, mamulga odilesi. ala varsham lo meru enta andam ga unde telsa maa... I couldn't look away. you were glowing. ❤️✨</p>
+      </div>
+
+      <!-- 2. photos, videos, workshop -->
+      <div class="memory-block" data-scroll>
+        <div class="memory-year">📸 slowly getting attached</div>
+        <p class="memory-desc">the photos, the videos we took recently... and that workshop we attended together. your smile, your laugh — I started smiling for no reason. every moment with you became my favorite. 💖🥰</p>
+      </div>
+
+      <!-- 3. missed your presence -->
+      <div class="memory-block" data-scroll>
+        <div class="memory-year">💭 missed your presence</div>
+        <p class="memory-desc">ordinary days felt quieter when you weren't around. I kept looking for you in every crowd, waiting for your texts. your presence became the warmth I missed. 🌙💫</p>
+      </div>
+
+      <!-- 4. 1000 pillar temple + scooter -->
+      <div class="memory-block" data-scroll>
+        <div class="memory-year">🏠 realizing you became home</div>
+        <p class="memory-desc">that day we went to 1000 pillar temple, and after that, you on your scooter... I was just so, so happy. with you, I can just be. you feel like coming home. 🛵💕✨</p>
+      </div>
+
+      <!-- 5. extra memory: walking in rain (umbrella) -->
+      <div class="memory-block" data-scroll>
+       <div class="memory-year">🖤 the black bracelet</div>
+<p class="memory-desc">the black bracelet that you made for me and gave me — I haven't taken it off since. every time I look at it, I think of you. it's my most treasured thing. 🖤💫</p>
+      </div>
+
+      <!-- 6. extra: late night talks -->
+      <div class="memory-block" data-scroll>
+        <div class="memory-year">🌙 late night talks</div>
+        <p class="memory-desc">late night talks that turned into sunrise — talking to you feels like home. every word, every laugh. 🌄❤️</p>
+      </div>
+    </section>
+
+    <!-- SPECIAL LOVE CONFESSION (button + overlay) -->
+    <div class="confession-box">
+      <button class="heart-btn" id="confessBtn">Tap here ❤️</button>
+    </div>
+
+    <!-- overlay for big reveal -->
+    <div class="overlay" id="confessionOverlay">
+      <div class="big-message">
+        <p>I didn't plan to fall for you...<br> but now I don't want a life without you.</p>
+        <p class="small-line">I love you, chittiluuu. ❤️</p>
+      </div>
+    </div>
+
+    <!-- HUG INTERACTION -->
+    <div class="hug-wrapper">
+      <button class="hug-btn" id="hugBtn">Send a Hug</button>
+      <div class="hug-feedback" id="hugFeedback">Consider this a hug from me to you. 🫂❤️</div>
+    </div>
+
+  </div> <!-- end wrapper -->
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- CONSTANTS & ELEMENTS ----------
+      const loveSymbol = document.getElementById('loveSymbol');
+      const line1 = document.getElementById('heroLine1');
+      const line2 = document.getElementById('heroLine2');
+      const floatContainer = document.getElementById('floatContainer');
+      const memoryBlocks = document.querySelectorAll('[data-scroll]');
+      const confessBtn = document.getElementById('confessBtn');
+      const overlay = document.getElementById('confessionOverlay');
+      const hugBtn = document.getElementById('hugBtn');
+      const hugFeedback = document.getElementById('hugFeedback');
+
+      // ---------- HERO SEQUENCE (dark start, love symbol appears first, then text) ----------
+      window.addEventListener('load', () => {
+        // love symbol appears after 400ms
+        setTimeout(() => {
+          loveSymbol.classList.add('show');
+        }, 400);
+        // first line (with name)
+        setTimeout(() => {
+          line1.classList.add('show');
+        }, 2000);
+        // second line
+        setTimeout(() => {
+          line2.classList.add('show');
+        }, 3800);
+      });
+
+      // ---------- FLOATING HEARTS + SPARKLES (continuous) ----------
+      function createFloater(type) {
+        const el = document.createElement('span');
+        const isHeart = type === 'heart';
+        el.className = isHeart ? 'float-heart' : 'sparkle';
+        el.innerHTML = isHeart ? '❤️' : '✨';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (Math.random() * 12 + 8) + 's'; // 8-20s
+        el.style.fontSize = isHeart ? (Math.random() * 1.5 + 1) + 'rem' : (Math.random() * 0.8 + 0.6) + 'rem';
+        el.style.opacity = Math.random() * 0.6 + 0.2;
+        el.style.animationDelay = Math.random() * -20 + 's'; // staggered start
+        floatContainer.appendChild(el);
+
+        // remove after animation ends to avoid too many dom nodes
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, 22000);
+      }
+
+      // populate initial floaters
+      for (let i = 0; i < 22; i++) { createFloater('heart'); }
+      for (let i = 0; i < 30; i++) { createFloater('sparkle'); }
+
+      // keep adding more every 2 sec
+      setInterval(() => {
+        createFloater('heart');
+        createFloater('sparkle');
+      }, 2000);
+
+      // ---------- SCROLL REVEAL (Intersection Observer) ----------
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal');
+          }
+        });
+      }, { threshold: 0.3, rootMargin: '0px 0px -20px 0px' });
+
+      memoryBlocks.forEach(block => observer.observe(block));
+
+      // ---------- CONFESSION BUTTON (overlay + extra hearts) ----------
+      confessBtn.addEventListener('click', () => {
+        overlay.classList.add('show');
+
+        // burst of hearts from overlay (visual)
+        for (let i = 0; i < 30; i++) {
+          setTimeout(() => {
+            const burstHeart = document.createElement('span');
+            burstHeart.className = 'float-heart';
+            burstHeart.innerHTML = '❤️';
+            burstHeart.style.left = Math.random() * 100 + '%';
+            burstHeart.style.top = '80%';
+            burstHeart.style.fontSize = (Math.random() * 2.5 + 1) + 'rem';
+            burstHeart.style.animation = 'floatUp 4s linear forwards';
+            burstHeart.style.opacity = 1;
+            burstHeart.style.color = '#ffb6d9';
+            burstHeart.style.zIndex = '999';
+            document.body.appendChild(burstHeart);
+            setTimeout(() => burstHeart.remove(), 5000);
+          }, i * 60);
+        }
+
+        // auto hide overlay after 7 seconds
+        setTimeout(() => {
+          overlay.classList.remove('show');
+        }, 7000);
+      });
+
+      // ---------- HUG BUTTON (burst + shake + text) ----------
+      hugBtn.addEventListener('click', function() {
+        // shake button
+        hugBtn.classList.add('shake-animation');
+        setTimeout(() => hugBtn.classList.remove('shake-animation'), 600);
+
+        // hearts burst
+        for (let i = 0; i < 24; i++) {
+          setTimeout(() => {
+            const h = document.createElement('span');
+            h.className = 'float-heart';
+            h.innerHTML = '❤️🧡💖💝'.charAt(Math.floor(Math.random()*4));
+            h.style.left = (30 + Math.random() * 40) + '%';
+            h.style.top = '70%';
+            h.style.fontSize = (Math.random() * 2.2 + 1) + 'rem';
+            h.style.animation = 'floatUp 5s ease-out forwards';
+            h.style.opacity = 0.9;
+            h.style.filter = 'drop-shadow(0 0 15px hotpink)';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+          }, i * 40);
+        }
+
+        // show hug text
+        hugFeedback.classList.add('show');
+
+        // hide after 5 sec
+        setTimeout(() => hugFeedback.classList.remove('show'), 5000);
+      });
+
+      // pre-show some blocks if already visible
+      setTimeout(() => {
+        memoryBlocks.forEach(b => { if (b.getBoundingClientRect().top < window.innerHeight-100) b.classList.add('reveal'); });
+      }, 500);
+    })();
+  </script>
+
+  <!-- extra style for overlay message -->
+  <style>
+    .overlay .big-message p { font-size: 2.6rem; } 
+    @media (max-width:500px){ .overlay .big-message p { font-size: 2rem; } }
+    .memory-block { transition: opacity 1.2s, transform 1s, box-shadow 0.4s; }
+  </style>
+</body>
+</html>
